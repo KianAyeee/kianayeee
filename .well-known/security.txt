@@ -1,0 +1,7 @@
+# Found a security issue on this site? Thanks for looking. Please email me.
+# Format: RFC 9116 (https://www.rfc-editor.org/rfc/rfc9116)
+
+Contact: mailto:work.kianayeee@gmail.com
+Expires: 2027-11-30T23:00:00.000Z
+Preferred-Languages: en
+Canonical: https://kianayeee.vercel.app/.well-known/security.txt
