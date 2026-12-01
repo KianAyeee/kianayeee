@@ -5,491 +5,281 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kian Harrison · Security</title>
 <meta name="description" content="Kian Harrison, aspiring penetration tester in Melbourne. Home lab, client-style penetration test reports, and certifications.">
-<meta name="theme-color" content="#14100f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314100f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%23e08a6d'%3EKH%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F282F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F282F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%2302EFF0'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Social sharing. Once the site is live, change og:image to the full URL (e.g. https://yourdomain/og-image.png); LinkedIn ignores relative paths. -->
+<link rel="canonical" href="https://kianayeee.vercel.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kianayeee.vercel.app/">
 <meta property="og:title" content="Kian Harrison · Aspiring penetration tester">
 <meta property="og:description" content="Home lab, client-style penetration test reports and certifications. Melbourne, AU.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://kianayeee.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kian Harrison, aspiring penetration tester. Home lab and client-style pentest reports.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Direction: "A pentester's field notebook: calm, methodical, evidence first."
-   Type: Newsreader (display serif) + IBM Plex (Sans for text, Mono for data; one superfamily).
-   Colour: warm near-black neutrals, one terracotta accent kept for actions and the thing to look at. */
 :root{
-  --bg:#14100f; --bg-2:#191312; --surface:#1e1716; --surface-2:#251d1b;
-  --line:#2c2321; --line-2:#3d302c;
-  --text:#f0e6dc; --text-2:#c9bbaf; --mute:#9a8b80;
-  --accent:#e08a6d; --accent-2:#f2b29a; --accent-dim:rgba(224,138,109,.12); --accent-line:rgba(224,138,109,.35);
-  --on-accent:#1a0f0b; --bg-term:#0f0b0a;
-  --crit:#e5584a; --ok:#9cbf8a;
-  /* diagram tokens (read by the topology script) */
-  --wire:#6b5a54; --wire-off:#54443f; --node-stroke:#a89890; --screen:#2a211f; --screen-atk:#2e1d17; --node-sel:#2a1a15;
-  /* spacing scale */
-  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:64px; --s7:96px;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
-  --wrap:1120px; --gutter:clamp(20px,4vw,40px);
-  --ease:cubic-bezier(.2,.7,.2,1);
+  --bg:#0F282F; --panel:#13343C; --raise:#1A4049; --line:#25525C; --text:#FFFFFF; --muted:#A9C6CB;
+  --grad:linear-gradient(135deg,#0F282F 0%,#02EFF0 100%);
+  --amber:#02EFF0; --amber-ink:#0F282F; --crit:#FF7A6B; --live:#02EFF0;
+  --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:72px;
 }
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-img,svg{display:block;max-width:100%}
-a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--accent-2)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-::selection{background:var(--accent);color:var(--on-accent)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:6px;z-index:100;font-weight:500}
-.skip:focus{top:12px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
-.mono{font-family:var(--mono)}
-main:focus{outline:none}
-
-/* ---------- header ---------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(20,16,15,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-.top.scrolled{border-bottom-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.brand{font-family:var(--mono);font-size:14px;color:var(--text);text-decoration:none;white-space:nowrap}
-.brand span{color:var(--mute)}
-.nav{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:none;border-radius:6px;transition:color .15s,background .15s}
-.nav a i{font-style:normal;color:var(--line-2);margin-right:6px;transition:color .15s}
-.nav a:hover{color:var(--text)}
-.nav a[aria-current="true"]{color:var(--text)}
-.nav a[aria-current="true"] i{color:var(--accent)}
-@media (max-width:720px){.nav a i{display:none}.nav a{padding:0 7px;font-size:13px}.brand span{display:none}}
-@media (max-width:420px){.brand{display:none}.top .wrap{justify-content:center}}
-
-/* ---------- hero ---------- */
-.hero{position:relative;padding:clamp(40px,10vw,96px) 0 clamp(40px,8vw,96px);border-bottom:1px solid var(--line);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 85%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 85%);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,64px);align-items:center}
-.path{font-family:var(--mono);font-size:13px;color:var(--mute);margin:0 0 var(--s4)}
-.path b{color:var(--accent);font-weight:500}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 var(--s4)}
-.lede{font-size:clamp(17px,1.6vw,19px);color:var(--text-2);max-width:34em;margin:0 0 var(--s4)}
-.lede strong{color:var(--text);font-weight:500}
-.hero-meta{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-family:var(--mono);font-size:13px;color:var(--mute);margin:0 0 var(--s5);padding:0;list-style:none}
-.hero-meta li{display:flex;align-items:center;gap:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(156,191,138,.15)}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--text);font:500 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .15s var(--ease)}
-.btn svg{width:17px;height:17px;fill:currentColor;flex:none}
-.btn:hover{border-color:var(--text-2);color:var(--text);background:var(--surface)}
-.btn:active{transform:translateY(1px)}
-.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.solid:hover{background:var(--accent-2);border-color:var(--accent-2);color:var(--on-accent)}
-
-/* handshake figure */
-.trace{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--bg-2),var(--bg));padding:18px 18px 14px}
-.trace figcaption{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:10px;gap:12px}
-.trace svg{width:100%;height:auto;font-family:var(--mono)}
-.trace .host{font-size:12px;fill:var(--text-2)}
-.trace .ip{font-size:11.5px;fill:var(--mute)}
-.trace .life{stroke:var(--line-2);stroke-width:1;stroke-dasharray:3 4}
-.trace .msg line{stroke:var(--text-2);stroke-width:1.4}
-.trace .msg polygon{fill:var(--text-2)}
-.trace .msg.amb line{stroke:var(--accent)}
-.trace .msg.amb polygon{fill:var(--accent)}
-.trace .msg text{font-size:11.5px;fill:var(--text)}
-.trace .msg.amb text{fill:var(--accent)}
-.trace .t{font-size:11px;fill:var(--mute)}
-.js .trace .msg{opacity:0}
-.js .trace.play .msg{animation:msgIn .35s var(--ease) forwards}
-.js .trace.play .msg line{stroke-dasharray:260;stroke-dashoffset:260;animation:draw .4s var(--ease) forwards;animation-delay:inherit}
-@keyframes msgIn{to{opacity:1}}
-@keyframes draw{to{stroke-dashoffset:0}}
-
-/* ---------- sections ---------- */
-section.block{padding:clamp(64px,9vw,96px) 0;border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,4vw,64px)}
-.label{position:sticky;top:92px;align-self:start;font-family:var(--mono);font-size:13px;color:var(--mute);line-height:1.5}
-.label b{display:block;color:var(--text);font-weight:500;font-size:13px;margin-bottom:4px}
-.label small{display:block;margin-top:var(--s2);font-size:12px;color:var(--mute);max-width:18ch}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.2vw,46px);line-height:1.1;letter-spacing:-.015em;margin:0 0 var(--s3)}
-h3{font-family:var(--serif);font-weight:500;font-size:clamp(21px,2.2vw,25px);line-height:1.25;margin:0}
-.intro{color:var(--text-2);font-size:17px;max-width:66ch;margin:0 0 var(--s5)}
-.prose p{max-width:66ch;margin:0 0 var(--s3);color:var(--text-2);font-size:17px}
-.prose p:first-child{color:var(--text);font-family:var(--serif);font-size:clamp(21px,2.1vw,24px);line-height:1.45;max-width:32em;margin-bottom:var(--s4)}
-@media (max-width:860px){.grid{grid-template-columns:1fr}.label{position:static}.label small{max-width:none}}
-
-.tag{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--text-2);border:1px solid var(--line-2);border-radius:5px;padding:3px 8px;line-height:1.4}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line-2);color:var(--text-2);white-space:nowrap}
-.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.chip.done{color:var(--ok);border-color:rgba(156,191,138,.35)}
-.chip.prog{color:var(--accent);border-color:var(--accent-line)}
-.chip.plan{color:var(--mute)}
-
-/* about: skills */
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:var(--s5);background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.sk{background:var(--bg);padding:var(--s4)}
-.sk h3{font-family:var(--mono);font-weight:500;font-size:12.5px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 var(--s3)}
-@media (max-width:640px){.skills{grid-template-columns:1fr}}
-
-/* labs: topology */
-.topo-card{border:1px solid var(--line);border-radius:14px;background:var(--bg-2);overflow:hidden}
-.topo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--mute)}
-.topo-head .live{color:var(--ok)}
-.topo-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
-.topo-svg{padding:14px 10px;border-right:1px solid var(--line);min-height:300px}
-.topo-svg svg{width:100%;height:auto}
-.node{cursor:pointer;outline:none}
-.node .box{transition:stroke .15s,fill .15s}
-.node:hover .box,.node:focus-visible .box{stroke:var(--accent)}
-.node.sel .box{stroke:var(--accent);fill:var(--node-sel)}
-.node:focus-visible .ring{stroke:var(--accent);stroke-width:1.5}
-.topo-detail{padding:var(--s4)}
-#topology{min-height:340px}
-@media (max-width:860px){#topology{min-height:0}}
-.topo-detail .k{font-family:var(--mono);font-size:12px;color:var(--mute);margin:0 0 6px}
-.topo-detail h3{margin:6px 0 4px}
-.topo-detail .ipl{font-family:var(--mono);font-size:13px;color:var(--accent);margin:0 0 14px}
-.topo-detail p{color:var(--text-2);font-size:15.5px;margin:0 0 16px}
-.topo-detail ul{list-style:none;margin:0 0 4px;padding:0;font-family:var(--mono);font-size:13px;color:var(--text-2)}
-.topo-detail li{padding:7px 0;border-top:1px dashed var(--line-2)}
-.topo-detail li::before{content:"› ";color:var(--accent)}
-.topo-detail .topo-hint{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:var(--s4)}
-@media (max-width:860px){.topo-body{grid-template-columns:1fr}.topo-svg{border-right:0;border-bottom:1px solid var(--line)}}
-.fallback-list{padding:var(--s4);margin:0;list-style:none;font-family:var(--mono);font-size:14px;color:var(--text-2)}
-.fallback-list li{padding:6px 0}
-.method{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:var(--s5);counter-reset:ph;list-style:none;padding:0}
-.method li{position:relative;padding:var(--s3) var(--s3) 0 0;border-top:1px solid var(--line-2);font-size:14.5px;color:var(--text-2)}
-.method li::before{counter-increment:ph;content:"0" counter(ph);display:block;font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:var(--s2)}
-.method li b{display:block;color:var(--text);font-weight:500;font-size:15px;margin-bottom:2px}
-@media (max-width:760px){.method{grid-template-columns:1fr 1fr;row-gap:var(--s4)}.method li:last-child{grid-column:1/-1}}
-
-/* reports */
-.report{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;background:var(--bg-2);overflow:hidden}
-.report + .report{margin-top:var(--s4)}
-.report .main{padding:var(--s4) var(--s5) var(--s5) var(--s4)}
-.report .meta{padding:var(--s4);border-left:1px solid var(--line);background:var(--bg)}
-.report .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:var(--s3);font-family:var(--mono);font-size:12.5px;color:var(--mute)}
-.report p{color:var(--text-2);font-size:15.5px;margin:var(--s3) 0 var(--s4)}
-.report.planned{background:transparent;border-style:dashed}
-.report.planned .meta{background:transparent}
-.phases{display:flex;flex-wrap:wrap;gap:0;list-style:none;padding:0;margin:0 0 var(--s4);font-family:var(--mono);font-size:12px}
-.phases li{padding:5px 10px;border:1px solid var(--line-2);color:var(--mute);margin-left:-1px}
-.phases li:first-child{border-radius:6px 0 0 6px;margin-left:0}
-.phases li:last-child{border-radius:0 6px 6px 0}
-.phases li.on{color:var(--accent);border-color:var(--accent-line);background:var(--accent-dim);position:relative;z-index:1}
-.sev{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line-2);border-radius:8px;overflow:hidden;margin-bottom:var(--s4)}
-.sev div{padding:10px 4px;text-align:center;border-left:1px solid var(--line-2)}
-.sev div:first-child{border-left:0}
-.sev b{display:block;font-family:var(--mono);font-size:19px;font-weight:500;color:var(--text-2)}
-.sev span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.sev .crit{background:rgba(229,88,74,.1)}
-.sev .crit b{color:var(--crit)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s3);margin:0 0 var(--s4);font-size:14px}
-.kv dt{color:var(--mute);font-family:var(--mono);font-size:12px;padding-top:2px}
-.kv dd{margin:0;color:var(--text-2)}
-.kv dd.mono{font-size:13px}
-@media (max-width:860px){.report{grid-template-columns:1fr}.report .meta{border-left:0;border-top:1px solid var(--line)}.report .main,.report .meta{padding:var(--s4)}}
-
-/* certs */
-.certs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.cert{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line);align-items:start}
-.cert .yr{font-family:var(--mono);font-size:14px;color:var(--mute);padding-top:4px}
-.cert h3{font-size:20px}
-.cert .iss{font-size:13px;color:var(--text-2);margin:var(--s1) 0 var(--s2);font-family:var(--mono)}
-.cert p{margin:0;color:var(--text-2);font-size:15px;max-width:66ch}
-@media (max-width:640px){.cert{grid-template-columns:1fr;gap:var(--s2)}.cert .chip{justify-self:start;order:-1}}
-.sub{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:var(--s6) 0 var(--s3)}
-.training{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
-.tcard{border:1px solid var(--line);border-radius:12px;padding:var(--s4);background:var(--bg-2)}
-.tcard h4{font-family:var(--serif);font-weight:500;font-size:clamp(21px,2.2vw,25px);line-height:1.25;margin:var(--s3) 0 0}
-.tcard .where{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:var(--s1) 0 var(--s2)}
-.tcard p{color:var(--text-2);font-size:15px;margin:0 0 var(--s3)}
-@media (max-width:640px){.training{grid-template-columns:1fr}}
-
-/* contact */
-.contact h2{font-size:clamp(40px,6vw,64px)}
-.mail{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:clamp(16px,2.2vw,20px);color:var(--text);margin:var(--s2) 0 var(--s5)}
-.mail a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent-line)}
-.mail a:hover{color:var(--accent-2);border-bottom-color:var(--accent)}
-
-footer{padding:var(--s5) 0 var(--s6);font-size:13.5px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5);flex-wrap:wrap}
-footer button{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:none;border:0;padding:0;font:inherit;font-family:var(--mono);color:var(--mute);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-footer button:hover{color:var(--accent)}
-kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--text-2)}
-
-/* toast */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text);padding:10px 16px;border-radius:8px;font-size:14px;transition:opacity .2s,transform .2s var(--ease);pointer-events:none;z-index:60}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--s4)}
+p{margin:0 0 var(--s3);max-width:62ch}
+.muted{color:var(--muted)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(15,40,47,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:var(--s4);height:64px}
+.top .name{font-weight:600;white-space:nowrap}
+.search{margin-left:auto;display:flex;align-items:center;gap:var(--s3);min-height:44px;min-width:280px;padding:0 var(--s2) 0 var(--s3);border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:400 .9375rem var(--sans);cursor:pointer;transition:border-color .15s,color .15s}
+.search:hover{border-color:var(--muted);color:var(--text)}
+.search svg{flex:none}
+.search kbd{margin-left:auto}
+kbd{font:500 .75rem var(--mono);border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:var(--bg);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 18px;border-radius:10px;font:600 .9375rem var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-amber{background:var(--amber);color:var(--amber-ink)}.btn-amber:hover{background:#6CF6F6}
+.btn-line{background:transparent;color:var(--text);border-color:var(--line)}.btn-line:hover{border-color:var(--muted);background:var(--panel)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s5);padding-top:var(--s6);padding-bottom:var(--s5);align-items:center}
+.status{display:inline-flex;align-items:center;gap:var(--s2);font:500 .875rem var(--sans);color:var(--live);margin-bottom:var(--s3)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px rgba(2,239,240,.18)}
+h1{font-size:clamp(2.5rem,5.5vw,4rem);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 var(--s3)}
+.hero .lede{font-size:1.1875rem;line-height:1.5;color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}
+/* network */
+.net{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.net-head{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);font:400 .8125rem var(--mono);color:var(--muted)}
+.net-body{display:grid;grid-template-columns:minmax(0,1fr) 260px}
+.net svg{display:block;width:100%;height:auto;padding:var(--s3)}
+.wire{stroke:var(--line);stroke-width:2;fill:none}
+.wire.active{stroke:url(#wireGrad);stroke-width:2.5;stroke-dasharray:6 6;animation:flow 1s linear infinite}
+.wire.cut{stroke-dasharray:3 6}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.host{cursor:pointer}
+.host rect{fill:var(--raise);stroke:var(--line);stroke-width:1.5;transition:stroke .15s,fill .15s}
+.host .h{font:600 14px var(--sans);fill:var(--text)} .host .a{font:400 11px var(--mono);fill:var(--muted)}
+.host .d{fill:var(--live)} .host.off .d{fill:var(--muted)} .host.off rect{stroke-dasharray:4 4}
+.host:hover rect,.host:focus-visible rect{stroke:var(--muted)}
+.host[aria-pressed="true"] rect{stroke:var(--amber);fill:#1E4A53}
+.host:focus{outline:none}
+.inspect{border-left:1px solid var(--line);padding:var(--s4);font-size:.9375rem}
+.inspect .k{font:500 .75rem var(--mono);color:var(--muted)}
+.inspect h2{font-size:1.25rem;margin:var(--s1) 0 var(--s2);letter-spacing:-.01em}
+.inspect ul{list-style:none;padding:0;margin:var(--s3) 0}
+.inspect li{font:400 .8125rem/1.5 var(--mono);padding:6px 0;border-top:1px solid var(--line);color:var(--muted)}
+.inspect li b{color:var(--crit);font-weight:500}
+.inspect .go{margin-top:var(--s2)}
+/* sections */
+section{padding-block:var(--s6);border-top:1px solid var(--line)}
+h2.sec{font-size:clamp(1.75rem,3vw,2.25rem);letter-spacing:-.025em;font-weight:700;margin:0 0 var(--s2)}
+.sec-sub{color:var(--muted);margin-bottom:var(--s5)}
+.report{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:var(--s5);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:var(--s5)}
+.report h3{font-size:1.375rem;letter-spacing:-.015em;margin:var(--s2) 0 var(--s3);line-height:1.3}
+.report .id{font:500 .8125rem var(--mono);color:var(--muted)}
+.chain{list-style:none;padding:0;margin:var(--s4) 0;display:flex;flex-wrap:wrap;gap:var(--s2);font:400 .8125rem var(--mono)}
+.chain li{padding:6px 10px;border-radius:6px;background:var(--raise);color:var(--text)}
+.chain li.end{background:rgba(255,122,107,.14);color:var(--crit)}
+.score{border-left:1px solid var(--line);padding-left:var(--s5);display:flex;flex-direction:column;justify-content:center}
+.score b{font-size:4rem;line-height:1;letter-spacing:-.04em;color:var(--crit)}
+.score span{font-weight:600;color:var(--crit)}
+.score small{color:var(--muted);font:400 .8125rem/1.6 var(--mono);margin-top:var(--s3)}
+.next{margin-top:var(--s3);display:flex;gap:var(--s4);align-items:center;padding:var(--s4) var(--s5);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.next strong{color:var(--text)}
+.pill{font:500 .75rem var(--mono);padding:4px 8px;border-radius:6px;background:rgba(2,239,240,.12);color:var(--amber);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4) var(--s5)}
+.skills h3{font-size:.9375rem;margin:0 0 var(--s2)}
+.skills p{color:var(--muted);font-size:.9375rem;margin:0}
+.quals{list-style:none;margin:0;padding:0}
+.quals li{display:grid;grid-template-columns:64px 1fr;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.quals .y{font:400 .875rem var(--mono);color:var(--muted)}
+.quals .y.now{color:var(--amber)}
+.quals small{display:block;color:var(--muted)}
+.contact{border-top:0}
+.contact .card{background:linear-gradient(115deg,#0F282F 0%,#0F282F 30%,#02EFF0 100%);border:1px solid var(--line);border-radius:24px;padding:clamp(32px,6vw,72px)}
+.contact .card > *{max-width:30rem}
+.contact h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.035em;margin:0 0 var(--s3);color:#fff}
+.contact .card p{color:#D8ECEE}
+.contact .row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
+.contact .btn-amber{background:#fff;color:#0F282F}.contact .btn-amber:hover{background:#DFFDFD}
+.contact .btn-line{background:#0F282F;border-color:#0F282F;color:#fff}.contact .btn-line:hover{background:#163A43}
+.contact .links{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;padding:0;margin:0}
+.contact .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:rgba(15,40,47,.55);color:#fff;text-decoration:none;font-weight:500}
+.contact .links a:hover{background:#0F282F}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0;color:var(--muted);font-size:.8125rem}
+/* palette */
+dialog{padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);width:min(560px,calc(100vw - 32px));margin-top:12vh;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,18,22,.65);backdrop-filter:blur(2px)}
+.pal-in{display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);border-bottom:1px solid var(--line)}
+.pal-in input{flex:1;height:56px;border:0;background:none;color:var(--text);font:400 1.0625rem var(--sans);outline:none}
+.pal-in input::placeholder{color:var(--muted)}
+.pal-list{list-style:none;margin:0;padding:var(--s2);max-height:360px;overflow:auto}
+.pal-list .grp{font:500 .75rem var(--sans);color:var(--muted);padding:var(--s2) var(--s3) var(--s1)}
+.pal-list [role=option]{display:flex;justify-content:space-between;gap:var(--s3);padding:12px var(--s3);border-radius:8px;cursor:pointer}
+.pal-list [role=option] span:last-child{color:var(--muted);font-size:.8125rem}
+.pal-list [aria-selected="true"]{background:var(--raise);box-shadow:inset 2px 0 0 var(--amber)}
+.pal-empty{padding:var(--s4);color:var(--muted)}
+.pal-foot{display:flex;gap:var(--s4);padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
 /* terminal easter egg */
-.term-back{position:fixed;inset:0;background:rgba(8,5,4,.55);z-index:80;display:none}
-.term{position:fixed;z-index:90;left:50%;bottom:clamp(12px,4vh,40px);transform:translateX(-50%);width:min(760px,calc(100vw - 24px));height:min(440px,70vh);display:none;flex-direction:column;background:var(--bg-term);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55);font-family:var(--mono);font-size:13.5px;overflow:hidden}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3)}
+.shellbtn{background:none;border:1px solid transparent;color:var(--muted);font:400 .8125rem var(--sans);min-height:44px;padding:0 var(--s3);border-radius:8px;cursor:pointer;transition:color .15s,border-color .15s}
+.shellbtn:hover{color:var(--text);border-color:var(--line)}
+.term-back{position:fixed;inset:0;z-index:40;background:rgba(5,18,22,.6);display:none}
+.term{position:fixed;z-index:50;left:50%;bottom:clamp(12px,4vh,40px);transform:translateX(-50%);width:min(760px,calc(100vw - 24px));height:min(440px,70vh);display:none;flex-direction:column;background:#0A1E23;border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.55);font:400 13.5px/1.55 var(--mono);overflow:hidden}
 .term.open,.term-back.open{display:flex}
-.term-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
-.term-bar button{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;min-width:44px;min-height:44px;border-radius:6px}
-.term-bar button:hover{color:var(--text);background:var(--surface)}
-.term-out{flex:1;overflow-y:auto;padding:14px 16px 6px;color:var(--text-2);white-space:pre-wrap;word-break:break-word;line-height:1.55}
-.term-out .p{color:var(--accent)}
-.term-out .c{color:var(--text)}
-.term-out .h{color:var(--text)}
-.term-out .m{color:var(--mute)}
-.term-out a{color:var(--accent)}
-.term-in{display:flex;align-items:center;gap:8px;padding:8px 16px 14px}
-.term-in label{color:var(--accent);white-space:nowrap}
-.term-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--accent)}
-@media (prefers-reduced-motion:no-preference){.term.open{animation:termIn .22s var(--ease)}}
+.term-bar{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 4px var(--s3);border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.term-bar b{color:var(--text);font-weight:500}
+.term-bar button{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;min-width:44px;min-height:44px;padding:0 var(--s2);border-radius:8px}
+.term-bar button:hover{color:var(--text);background:var(--panel)}
+.term-out{flex:1;overflow-y:auto;padding:14px var(--s3) 6px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.term-out .p{color:var(--amber)} .term-out .c,.term-out .h{color:var(--text)} .term-out .m{color:#7FA2A8} .term-out .r{color:var(--crit)} .term-out .g{color:var(--live)}
+.term-out a{color:var(--amber)}
+.term-in{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) 14px}
+.term-in label{color:var(--amber);white-space:nowrap}
+.term-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--amber)}
+@media (prefers-reduced-motion:no-preference){.term.open{animation:termIn .22s cubic-bezier(.2,.7,.2,1)}}
 @keyframes termIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
-  .js .rv{opacity:1;transform:none}
-  .js .trace .msg{opacity:1}
-  .js .trace .msg line{stroke-dashoffset:0!important;stroke-dasharray:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--live);color:#0F282F;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:var(--s5)}
+  .net-body{grid-template-columns:1fr}
+  .inspect{border-left:0;border-top:1px solid var(--line)}
+  .report{grid-template-columns:1fr;padding:var(--s4)}
+  .score{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:var(--s4)}
+  .grid2{grid-template-columns:1fr}
 }
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .top .name{display:none}
+  .search{min-width:0;flex:1;margin-left:0;font-size:.875rem}
+  .search kbd{display:none}
+  .net-head{flex-direction:column;align-items:flex-start;gap:2px}
+  .skills{grid-template-columns:1fr}
+  .next{flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s4)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script>document.documentElement.classList.add("js")</script>
-<!-- Vercel Web Analytics (enable it in the project's Analytics tab first) -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top" id="top">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="#hero">~/kian-harrison<span> · security</span></a>
-    <nav aria-label="Sections">
-      <ul class="nav">
-        <li><a href="#about"><i>01</i>About</a></li>
-        <li><a href="#labs"><i>02</i>Labs</a></li>
-        <li><a href="#reports"><i>03</i>Reports</a></li>
-        <li><a href="#certs"><i>04</i>Certs</a></li>
-        <li><a href="#contact"><i>05</i>Contact</a></li>
-      </ul>
-    </nav>
+    <span class="name">Kian Harrison</span>
+    <button class="search" id="openPal" type="button" aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Search or jump to…<kbd>Ctrl K</kbd>
+    </button>
+    <a class="btn btn-amber" href="mailto:work.kianayeee@gmail.com">Email me</a>
   </div>
 </header>
 
-<main id="main" tabindex="-1">
-  <!-- ===== HERO ===== -->
-  <div class="hero" id="hero">
-    <div class="wrap">
-      <div>
-        <p class="path"><b>kian@lab</b>:~$ whoami</p>
-        <h1>Kian Harrison</h1>
-        <p class="lede"><strong>Aspiring penetration tester in Melbourne.</strong> I came to security from networking, so I start with how traffic moves: what's listening, what talks to what, and where trust is assumed. I attack vulnerable machines in an isolated home lab and write every one up the way a client engagement would be reported.</p>
-        <ul class="hero-meta">
-          <li><span class="dot" aria-hidden="true"></span>Open to junior pentest, security analyst &amp; IT support roles</li>
-          <li>Melbourne, AU</li>
-        </ul>
-        <div class="actions">
-          <a class="btn solid" href="#reports">Read my reports</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <span class="status">Open to junior pentest, analyst and IT support roles</span>
+      <h1>Kian Harrison</h1>
+      <p class="lede">Aspiring penetration tester in Melbourne. I attack machines in an isolated home lab and write each one up like a client report.</p>
+      <p class="muted">The map is my actual lab. Select a machine to see what's on it.</p>
+      <div class="actions">
+        <a class="btn btn-amber" href="#work">See my work</a>
+        <a class="btn btn-line" href="reports/metasploitable2-port21-ftp-report.pdf">Report 001 (PDF)</a>
       </div>
+    </div>
 
-      <figure class="trace" id="trace" aria-label="Diagram: a TCP three-way handshake from Kali (192.168.56.101) to Metasploitable 2 (192.168.56.102) on port 21, ending with the vsFTPd 2.3.4 banner.">
-        <svg viewBox="0 0 360 250" aria-hidden="true">
-          <text class="host" x="58" y="18" text-anchor="middle">kali</text>
-          <text class="ip" x="58" y="33" text-anchor="middle">.56.101</text>
-          <text class="host" x="302" y="18" text-anchor="middle">msf2</text>
-          <text class="ip" x="302" y="33" text-anchor="middle">.56.102:21</text>
-          <line class="life" x1="58" y1="44" x2="58" y2="240"/>
-          <line class="life" x1="302" y1="44" x2="302" y2="240"/>
-
-          <g class="msg" style="animation-delay:.3s"><line x1="58" y1="72" x2="296" y2="88"/><polygon points="302,88 292,83 293,93"/><text x="180" y="70" text-anchor="middle">SYN</text><text class="t" x="10" y="76">0.000</text></g>
-          <g class="msg" style="animation-delay:.8s"><line x1="302" y1="112" x2="64" y2="128"/><polygon points="58,128 68,123 67,133"/><text x="180" y="110" text-anchor="middle">SYN, ACK</text><text class="t" x="10" y="132">0.001</text></g>
-          <g class="msg" style="animation-delay:1.3s"><line x1="58" y1="152" x2="296" y2="168"/><polygon points="302,168 292,163 293,173"/><text x="180" y="150" text-anchor="middle">ACK</text><text class="t" x="10" y="156">0.001</text></g>
-          <g class="msg amb" style="animation-delay:1.8s"><line x1="302" y1="194" x2="64" y2="210"/><polygon points="58,210 68,205 67,215"/><text x="180" y="192" text-anchor="middle">220 (vsFTPd 2.3.4)</text><text class="t" x="10" y="214">0.004</text></g>
+    <div class="net">
+      <div class="net-head"><span>192.168.56.0/24 · host-only</span><span>2 live · 1 planned</span></div>
+      <div class="net-body">
+        <svg viewBox="0 0 440 320" role="group" aria-label="Lab network map">
+          <defs><linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#25525C"/><stop offset="1" stop-color="#02EFF0"/></linearGradient></defs>
+          <path class="wire active" id="w-msf2" d="M150 160 C 200 160, 200 80, 250 80"/>
+          <path class="wire" id="w-ad" d="M150 160 C 200 160, 200 240, 250 240"/>
+          <path class="wire cut" d="M20 300 H 420"/>
+          <text x="20" y="292" style="font:400 11px var(--mono);fill:var(--muted)">no route to the internet</text>
+          <g class="host" data-h="kali" tabindex="0" role="button" aria-pressed="false">
+            <rect x="10" y="128" width="140" height="64" rx="10"/><circle class="d" cx="28" cy="150" r="4"/>
+            <text class="h" x="40" y="155">Kali Linux</text><text class="a" x="28" y="177">.101 · attacker</text></g>
+          <g class="host" data-h="msf2" tabindex="0" role="button" aria-pressed="true">
+            <rect x="250" y="48" width="180" height="64" rx="10"/><circle class="d" cx="268" cy="70" r="4"/>
+            <text class="h" x="280" y="75">Metasploitable 2</text><text class="a" x="268" y="97">.102 · 23 open ports</text></g>
+          <g class="host off" data-h="ad" tabindex="0" role="button" aria-pressed="false">
+            <rect x="250" y="208" width="180" height="64" rx="10"/><circle class="d" cx="268" cy="230" r="4"/>
+            <text class="h" x="280" y="235">Windows / AD</text><text class="a" x="268" y="257">planned</text></g>
         </svg>
-        <figcaption><span>tcp/21 · host-only net</span><span>where report 001 began</span></figcaption>
-      </figure>
+        <div class="inspect" id="inspect" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 
-  <!-- ===== 01 ABOUT ===== -->
-  <section class="block" id="about" aria-labelledby="about-h">
-    <div class="wrap grid">
-      <div class="label"><b>01</b>about me</div>
-      <div>
-        <h2 id="about-h" class="rv">From networks to offence</h2>
-        <div class="prose rv">
-          <p>My goal is an offensive security role: penetration testing first, red teaming later. I'm also open to entry-level IT roles as a way in.</p>
-          <p>My foundations are hands-on. A Certificate II in Computer Assembly &amp; Repair taught me to build, upgrade and fault-find PCs, and my Certificate IV in Information Technology added client troubleshooting, introductory programming, cyber security risk management, and IT ethics and privacy. Cisco's Introduction to Cyber Security and TryHackMe's Pre Security path then took me into threats, attacks and how networks and the web work underneath.</p>
-          <p>Away from the keyboard I supervise a food and beverage team at Crown Melbourne, backed by a Certificate IV in Leadership &amp; Management. That job taught me to stay calm under pressure, follow strict compliance rules, write clear incident notes and lead a team on long night shifts. All of that carries straight into client work.</p>
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 class="sec" id="work-h">Work</h2>
+      <p class="sec-sub">Each engagement ends in a full report: scope, evidence, CVSS scoring, remediation and retest notes.</p>
+      <article class="report">
+        <div>
+          <span class="id">Report 001 · 13 Oct 2026 · grey box</span>
+          <h3>vsftpd 2.3.4 backdoor to an unauthenticated root shell</h3>
+          <p class="muted">I read the public exploit to understand the trigger, fired it by hand, then confirmed it in Metasploit.</p>
+          <ol class="chain" aria-label="Attack chain">
+            <li>nmap -sV</li><li>searchsploit</li><li>ftp as nergal:)</li><li>nc :6200</li><li class="end">uid=0(root)</li>
+          </ol>
+          <a class="btn btn-line" href="reports/metasploitable2-port21-ftp-report.pdf">Read the full report</a>
         </div>
-
-        <div class="skills rv" aria-label="Skills">
-          <div class="sk"><h3>Networking</h3><div class="tags"><span class="tag">TCP/IP and OSI models</span><span class="tag">DNS and HTTP</span><span class="tag">Network fundamentals</span></div></div>
-          <div class="sk"><h3>Security</h3><div class="tags"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">searchsploit</span><span class="tag">Netcat</span><span class="tag">Metasploit</span><span class="tag">CVSS v3.1 scoring</span><span class="tag">Risk management</span></div></div>
-          <div class="sk"><h3>Systems and hardware</h3><div class="tags"><span class="tag">PC assembly and repair</span><span class="tag">Hardware fault-finding</span><span class="tag">Linux</span><span class="tag">Windows</span></div></div>
-          <div class="sk"><h3>Professional</h3><div class="tags"><span class="tag">Client ICT troubleshooting</span><span class="tag">Team leadership</span><span class="tag">Compliance and ethics</span><span class="tag">Report writing</span></div></div>
-        </div>
-      </div>
+        <div class="score"><b>9.8</b><span>Critical</span><small>CVE-2011-2523<br>AV:N/AC:L/PR:N/UI:N</small></div>
+      </article>
+      <div class="next"><span class="pill">In progress</span><div><strong>Report 002:</strong> Telnet, SMB and web services on the same target, each written up as its own finding.</div></div>
     </div>
   </section>
 
-  <!-- ===== 02 LABS ===== -->
-  <section class="block" id="labs" aria-labelledby="labs-h">
-    <div class="wrap grid">
-      <div class="label"><b>02</b>home labs<small>isolated VirtualBox network, no route to the internet</small></div>
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap grid2">
       <div>
-        <h2 id="labs-h" class="rv">The home lab</h2>
-        <p class="intro rv">An isolated host-only network where I attack intentionally vulnerable machines from Kali, then write each one up as a client-style penetration test report. Select a host to see what runs on it.</p>
-
-        <div class="topo-card rv">
-          <div class="topo-head"><span>VirtualBox host-only · 192.168.56.0/24</span><span><span class="live">● 2 live</span> · 1 planned</span></div>
-          <div id="topology">
-            <!-- Fallback shown until React mounts (or if scripts are blocked) -->
-            <ul class="fallback-list">
-              <li>● Kali Linux · Attacker · 192.168.56.101</li>
-              <li>● Metasploitable 2 · Linux target · 192.168.56.102</li>
-              <li>○ Windows / AD target · planned</li>
-              <li>✕ Internet · no route</li>
-            </ul>
-          </div>
+        <h2 class="sec" id="about-h">Background</h2>
+        <p class="muted">I came to security from networking, so I start with how traffic moves. I also lead a night-shift team at Crown Melbourne: calm under pressure, compliance-minded, used to writing incident notes.</p>
+        <div class="skills" style="margin-top:var(--s4)">
+          <div><h3>Networking</h3><p>TCP/IP, OSI, DNS, HTTP</p></div>
+          <div><h3>Offensive</h3><p>Kali, Nmap, searchsploit, Netcat, Metasploit, CVSS v3.1</p></div>
+          <div><h3>Systems</h3><p>Linux, Windows, PC hardware and repair</p></div>
+          <div><h3>Professional</h3><p>Report writing, ICT support, team leadership</p></div>
         </div>
-
-        <ol class="method rv" aria-label="How each engagement runs">
-          <li><b>Recon</b>Scope, targets, what's exposed</li>
-          <li><b>Scanning</b>Ports, services, versions</li>
-          <li><b>Exploitation</b>Understand it, then prove it</li>
-          <li><b>Post-exploit</b>Impact and access gained</li>
-          <li><b>Reporting</b>Risk-rated, with remediation</li>
-        </ol>
       </div>
+      <ul class="quals" aria-label="Qualifications">
+        <li><span class="y now">now</span><span>Cyber Security 101 (SEC1)<small>TryHackMe</small></span></li>
+        <li><span class="y">2026</span><span>Pre Security<small>TryHackMe</small></span></li>
+        <li><span class="y">2026</span><span>Introduction to Cyber Security<small>Cisco Networking Academy</small></span></li>
+        <li><span class="y">2020</span><span>Cert IV Leadership &amp; Management<small>William Angliss Institute</small></span></li>
+        <li><span class="y">2018</span><span>Cert IV Information Technology<small>Chisholm Institute</small></span></li>
+        <li><span class="y">2018</span><span>Cert II Computer Assembly &amp; Repair<small>Chisholm Institute</small></span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===== 03 REPORTS ===== -->
-  <section class="block" id="reports" aria-labelledby="reports-h">
-    <div class="wrap grid">
-      <div class="label"><b>03</b>reports</div>
-      <div>
-        <h2 id="reports-h" class="rv">Penetration test reports</h2>
-        <p class="intro rv">Each engagement follows the same phases a consultancy would run, and ends in a client-style report with an executive summary, risk-rated findings and remediation.</p>
-
-        <article class="report rv">
-          <div class="main">
-            <div class="head"><span class="chip done">Completed · v1.0</span><span>REPORT 001</span></div>
-            <h3>Metasploitable 2: vsftpd 2.3.4 backdoor to root (port 21)</h3>
-            <p>A single-day engagement against the FTP service on Metasploitable 2. Nmap identified vsftpd 2.3.4, a build that was tampered with before release. After reading the public exploit to understand the trigger, I fired the backdoor by hand with an FTP login ending in <code class="mono">:)</code> and connected to the hidden shell on port 6200 with Netcat, getting an unauthenticated root shell. I then reproduced the result in Metasploit and wrote it up with CVSS scoring, reproduction steps, impact, remediation and retest notes.</p>
-            <ol class="phases" aria-label="Engagement phases completed: all five">
-              <li class="on">Recon</li><li class="on">Scanning</li><li class="on">Exploitation</li><li class="on">Post-exploit</li><li class="on">Reporting</li>
-            </ol>
-            <a class="btn solid" href="reports/metasploitable2-port21-ftp-report.pdf" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.5h8v1.6H8z"/></svg>
-              Read the full report (PDF)
-            </a>
-          </div>
-          <div class="meta">
-            <div class="sev" role="img" aria-label="Findings by severity: 1 critical, 0 high, 0 medium, 0 low, 1 informational">
-              <div class="crit"><b>1</b><span>Crit</span></div><div><b>0</b><span>High</span></div><div><b>0</b><span>Med</span></div><div><b>0</b><span>Low</span></div><div><b>1</b><span>Info</span></div>
-            </div>
-            <dl class="kv">
-              <dt>Finding</dt><dd class="mono">CVE-2011-2523 · CVSS 9.8</dd>
-              <dt>Tested</dt><dd>13 October 2026</dd>
-              <dt>Target</dt><dd>Metasploitable 2, vsftpd 2.3.4</dd>
-              <dt>Scope</dt><dd class="mono">192.168.56.102 · 21/tcp</dd>
-              <dt>Approach</dt><dd>Grey box, internal</dd>
-            </dl>
-            <div class="tags"><span class="tag">Kali Linux</span><span class="tag">Nmap 7.99</span><span class="tag">searchsploit</span><span class="tag">Netcat</span><span class="tag">Metasploit 6.5</span></div>
-          </div>
-        </article>
-
-        <article class="report planned rv">
-          <div class="main">
-            <div class="head"><span class="chip plan">Next engagement</span><span>REPORT 002</span></div>
-            <h3>Metasploitable 2: remaining services (Telnet, SMB, web)</h3>
-            <p>The port 21 test catalogued 22 other open ports. Each notable service will be tested and written up as its own finding in the same report format.</p>
-            <ol class="phases" aria-label="Engagement phases: not started">
-              <li>Recon</li><li>Scanning</li><li>Exploitation</li><li>Post-exploit</li><li>Reporting</li>
-            </ol>
-          </div>
-          <div class="meta">
-            <dl class="kv">
-              <dt>Target</dt><dd>Metasploitable 2</dd>
-              <dt>Scope</dt><dd class="mono">192.168.56.102 · 22 further ports</dd>
-              <dt>Approach</dt><dd>Grey box, internal</dd>
-            </dl>
-            <div class="tags"><span class="tag">Nmap</span><span class="tag">Metasploit</span></div>
-          </div>
-        </article>
+  <section id="contact" class="contact" aria-labelledby="ct-h">
+    <div class="wrap"><div class="card">
+      <h2 id="ct-h">Let's talk.</h2>
+      <p>Hiring for a junior security or IT role in Melbourne? Email is the fastest way to reach me.</p>
+      <div class="row">
+        <a class="btn btn-amber" href="mailto:work.kianayeee@gmail.com">work.kianayeee@gmail.com</a>
+        <button class="btn btn-line" type="button" data-copy>Copy address</button>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== 04 CERTIFICATIONS ===== -->
-  <section class="block" id="certs" aria-labelledby="certs-h">
-    <div class="wrap grid">
-      <div class="label"><b>04</b>certifications</div>
-      <div>
-        <h2 id="certs-h" class="rv">Certifications</h2>
-        <p class="intro rv">Five completed qualifications: IT and hardware foundations from TAFE, leadership training, and security certificates from Cisco and TryHackMe.</p>
-
-        <ul class="certs rv">
-          <li class="cert"><span class="yr">2026</span><div><h3>Pre Security Certificate</h3><div class="iss">TryHackMe</div><p>How networks work (OSI and TCP/IP models, DNS, HTTP), how the web works, and Linux and Windows fundamentals.</p></div><span class="chip done">Completed</span></li>
-          <li class="cert"><span class="yr">2026</span><div><h3>Introduction to Cyber Security</h3><div class="iss">Cisco Networking Academy</div><p>Common threats, attacks and vulnerabilities, protecting personal data and devices, and how organisations defend against attacks.</p></div><span class="chip done">Completed</span></li>
-          <li class="cert"><span class="yr">2020</span><div><h3>Certificate IV in Leadership &amp; Management</h3><div class="iss">William Angliss Institute of TAFE</div><p>Leading and supporting teams, building workplace relationships, operational planning and workplace health and safety.</p></div><span class="chip done">Completed</span></li>
-          <li class="cert"><span class="yr">2018</span><div><h3>Certificate IV in Information Technology</h3><div class="iss">Chisholm Institute of TAFE</div><p>Identifying and resolving client ICT problems, introductory programming, contributing to cyber security risk management, IT ethics, privacy and IP compliance, and evaluating emerging technologies.</p></div><span class="chip done">Completed</span></li>
-          <li class="cert"><span class="yr">2018</span><div><h3>Certificate II in Computer Assembly &amp; Repair</h3><div class="iss">Chisholm Institute of TAFE</div><p>Building, upgrading and repairing desktop computers: hardware components, installation and fault-finding.</p></div><span class="chip done">Completed</span></li>
-        </ul>
-
-        <h3 class="sub rv">Currently working on</h3>
-        <div class="training rv">
-          <div class="tcard"><span class="chip prog">In progress</span><h4>Cyber Security 101 (SEC1)</h4><div class="where">TryHackMe</div><p>Networking, Linux and Windows fundamentals, web hacking, cryptography, and offensive and defensive tooling.</p><div class="tags"><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span></div></div>
-          <div class="tcard"><span class="chip prog">In progress</span><h4>Homelab engagements</h4><div class="where">Self-directed</div><p>Attacking intentionally vulnerable machines from Kali on an isolated network, then writing each one up as a client-style penetration test report.</p><div class="tags"><span class="tag">Kali Linux</span><span class="tag">Metasploitable 2</span><span class="tag">Reporting</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 05 CONTACT ===== -->
-  <section class="block contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap grid">
-      <div class="label"><b>05</b>contact</div>
-      <div>
-        <h2 id="contact-h" class="rv">Let's talk.</h2>
-        <p class="intro rv">I'm looking for junior penetration testing, security analyst or IT support roles in Melbourne. The fastest way to reach me is email.</p>
-        <div class="mail rv"><a href="mailto:work.kianayeee@gmail.com">work.kianayeee@gmail.com</a></div>
-        <div class="actions rv">
-          <button class="btn solid" id="copyMail" type="button">Copy email address</button>
-          <a class="btn" href="https://www.linkedin.com/in/kianharrison/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
-          <a class="btn" href="https://github.com/KianAyeee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.97c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.53 11.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5z"/></svg>GitHub</a>
-          <a class="btn" href="https://tryhackme.com/p/KianAyeee" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6zm0 4.2 5 2.2V12c0 2.9-2 5.5-5 6.2-3-.7-5-3.3-5-6.2V8.4z"/></svg>TryHackMe</a>
-        </div>
-      </div>
-    </div>
+      <ul class="links"><li><a href="https://www.linkedin.com/in/kianharrison">LinkedIn</a></li><li><a href="https://github.com/KianAyeee">GitHub</a></li><li><a href="https://tryhackme.com/p/KianAyeee">TryHackMe</a></li></ul>
+    </div></div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr">2026</span> Kian Harrison · All testing shown was performed on systems I own or on platforms that authorise it.</span>
-    <button type="button" id="termOpen">press <kbd>`</kbd> for a shell</button>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><div class="wrap"><span>© 2026 Kian Harrison. All testing shown was done on systems I own or on platforms that authorise it.</span><button type="button" class="shellbtn" id="termOpen">Press <kbd>`</kbd> for a shell</button></div></footer>
 
 <!-- Terminal easter egg -->
 <div class="term-back" id="termBack"></div>
 <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal">
-  <div class="term-bar"><span>kian@lab: ~ (type <span style="color:var(--text)">help</span>)</span><button type="button" id="termClose" aria-label="Close terminal">esc ✕</button></div>
+  <div class="term-bar"><span>kian@lab: ~ (type <b>help</b>)</span><button type="button" id="termClose" aria-label="Close terminal">esc ✕</button></div>
   <div class="term-out" id="termOut" aria-live="polite"></div>
   <form class="term-in" id="termForm" autocomplete="off">
     <label for="termInput">kian@lab:~$</label>
@@ -497,231 +287,186 @@ kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);border
   </form>
 </div>
 
-<!-- ===== Vanilla JS: nav, reveal, hero trace, copy email, terminal ===== -->
+<dialog id="pal" aria-label="Search or jump to">
+  <div class="pal-in">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="text" placeholder="Try “report”, “email” or “github”" aria-label="Search" role="combobox" aria-controls="list" aria-expanded="true" autocomplete="off">
+  </div>
+  <ul class="pal-list" id="list" role="listbox"></ul>
+  <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $("yr").textContent = new Date().getFullYear();
+/* ---- lab inspector ---- */
+const H={
+  kali:{k:"192.168.56.101 · attacker",n:"Kali Linux",t:"Where every engagement starts.",l:["Nmap 7.99","searchsploit","Netcat","Metasploit 6.5"]},
+  msf2:{k:"192.168.56.102 · target",n:"Metasploitable 2",t:"Intentionally vulnerable Linux VM.",l:["<b>21/tcp vsftpd 2.3.4 · rooted</b>","22/tcp ssh","…21 more open ports","Report 002 covers the rest"],go:true},
+  ad:{k:"planned",n:"Windows / AD",t:"Next addition to the lab, for Windows and domain attacks.",l:["Not built yet"]}
+};
+const hosts=[...document.querySelectorAll(".host")], ins=document.getElementById("inspect");
+function pick(id){
+  hosts.forEach(h=>h.setAttribute("aria-pressed",h.dataset.h===id));
+  document.querySelectorAll(".wire[id]").forEach(w=>w.classList.toggle("active",w.id==="w-"+id));
+  const h=H[id];
+  ins.innerHTML=`<div class="k">${h.k}</div><h2>${h.n}</h2><p class="muted" style="margin:0">${h.t}</p><ul>${h.l.map(x=>`<li>${x}</li>`).join("")}</ul>${h.go?'<a class="go" href="#work">See report 001</a>':""}`;
+}
+hosts.forEach(h=>{h.onclick=()=>pick(h.dataset.h);h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(h.dataset.h);}}});
+pick("msf2");
 
-  /* header border + active section */
-  const top = $("top");
-  const onScroll = () => top.classList.toggle("scrolled", scrollY > 8);
-  addEventListener("scroll", onScroll, {passive:true}); onScroll();
-  const links = [...document.querySelectorAll(".nav a")];
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.setAttribute("aria-current", a.hash === "#" + e.target.id ? "true" : "false"));
-  }), {rootMargin:"-45% 0px -50% 0px"});
-  document.querySelectorAll("section.block").forEach(s => spy.observe(s));
+/* ---- toast + copy ---- */
+const toast=document.getElementById("toast");
+function say(m){toast.textContent=m;toast.classList.add("on");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("on"),2200);}
+async function copyEmail(){try{await navigator.clipboard.writeText("work.kianayeee@gmail.com");say("Email address copied");}catch{say("Copy failed. The address is work.kianayeee@gmail.com");}}
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=copyEmail);
 
-  /* reveal on scroll */
-  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
-  document.querySelectorAll(".rv").forEach(el => reduce ? el.classList.add("in") : rv.observe(el));
+/* ---- command palette ---- */
+const CMDS=[
+  {g:"Go to",n:"Work",h:"Reports",run:()=>location.hash="work"},
+  {g:"Go to",n:"Background",h:"Skills and qualifications",run:()=>location.hash="about"},
+  {g:"Go to",n:"Contact",h:"Email and profiles",run:()=>location.hash="contact"},
+  {g:"Reports",n:"Open report 001",h:"vsftpd · PDF",run:()=>location.href="reports/metasploitable2-port21-ftp-report.pdf"},
+  {g:"Lab",n:"Show Kali Linux",h:"attacker",run:()=>{location.hash="main";pick("kali")}},
+  {g:"Lab",n:"Show Metasploitable 2",h:"target",run:()=>{location.hash="main";pick("msf2")}},
+  {g:"Lab",n:"Show Windows / AD",h:"planned",run:()=>{location.hash="main";pick("ad")}},
+  {g:"Extras",n:"Open terminal",h:"or press `",run:()=>openTerm()},
+  {g:"Contact",n:"Email Kian",h:"opens your mail app",run:()=>location.href="mailto:work.kianayeee@gmail.com"},
+  {g:"Contact",n:"Copy email address",h:"work.kianayeee@gmail.com",run:copyEmail},
+  {g:"Profiles",n:"LinkedIn",h:"opens linkedin.com",run:()=>open("https://www.linkedin.com/in/kianharrison")},
+  {g:"Profiles",n:"GitHub",h:"opens github.com",run:()=>open("https://github.com/KianAyeee")},
+  {g:"Profiles",n:"TryHackMe",h:"opens tryhackme.com",run:()=>open("https://tryhackme.com/p/KianAyeee")}
+];
+const pal=document.getElementById("pal"), q=document.getElementById("q"), list=document.getElementById("list");
+let view=[], sel=0;
+function render(){
+  const s=q.value.trim().toLowerCase();
+  view=CMDS.filter(c=>(c.n+" "+c.h+" "+c.g).toLowerCase().includes(s));
+  sel=Math.min(sel,Math.max(0,view.length-1));
+  if(!view.length){list.innerHTML=`<li class="pal-empty">Nothing matches “${q.value.replace(/[<>&]/g,"")}”. Try “report”, “lab” or “email”.</li>`;q.removeAttribute("aria-activedescendant");return;}
+  let last="",html="";
+  view.forEach((c,i)=>{ if(c.g!==last){html+=`<li class="grp" role="presentation">${c.g}</li>`;last=c.g;}
+    html+=`<li role="option" id="o${i}" data-i="${i}" aria-selected="${i===sel}"><span>${c.n}</span><span>${c.h}</span></li>`;});
+  list.innerHTML=html; q.setAttribute("aria-activedescendant","o"+sel);
+  list.querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest"});
+}
+function openPal(){q.value="";sel=0;render();pal.showModal();q.focus();}
+function run(i){const c=view[i];if(!c)return;pal.close();c.run();}
+document.getElementById("openPal").onclick=openPal;
+q.oninput=()=>{sel=0;render();};
+q.onkeydown=e=>{
+  if(e.key==="ArrowDown"){e.preventDefault();sel=(sel+1)%Math.max(1,view.length);render();}
+  if(e.key==="ArrowUp"){e.preventDefault();sel=(sel-1+view.length)%Math.max(1,view.length);render();}
+  if(e.key==="Enter"){e.preventDefault();run(sel);}
+};
+list.onclick=e=>{const o=e.target.closest("[role=option]");if(o)run(+o.dataset.i);};
+list.onmousemove=e=>{const o=e.target.closest("[role=option]");if(o&&+o.dataset.i!==sel){sel=+o.dataset.i;render();}};
+pal.onclick=e=>{if(e.target===pal)pal.close();};
+document.addEventListener("keydown",e=>{
+  const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if((e.key==="k"&&(e.ctrlKey||e.metaKey))||(e.key==="/"&&!typing&&!pal.open)){e.preventDefault();if(term.classList.contains("open"))closeTerm(false);openPal();}
+});
 
-  /* hero handshake plays once */
-  requestAnimationFrame(() => $("trace").classList.add("play"));
-
-  /* toast + copy */
-  const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1900); };
-  const EMAIL = "work.kianayeee@gmail.com";
-  $("copyMail").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(EMAIL); toast("Email address copied"); }
-    catch { toast("Copy blocked. The address is shown above."); }
-  });
-
-  /* ---------- terminal ---------- */
-  const term = $("term"), back = $("termBack"), out = $("termOut"), input = $("termInput");
-  let lastFocus = null, booted = false, hist = [], hi = 0;
-  const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-  const print = html => { out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; };
-  const go = id => { close(); document.getElementById(id).scrollIntoView({behavior: reduce ? "auto" : "smooth"}); };
-  const CMD = {
-    help: () => `<span class="h">available commands</span>
-  whoami        who runs this lab
-  ls            list files
-  cat &lt;file&gt;    read a file (try: cat about.txt)
-  ifconfig      lab network
-  nmap          scan the lab target
-  certs         completed certifications
-  contact       how to reach me
-  goto &lt;sec&gt;    jump to: about, labs, reports, certs, contact
+/* ---- terminal easter egg ---- */
+const EMAIL="work.kianayeee@gmail.com";
+const term=document.getElementById("term"), back=document.getElementById("termBack"), tout=document.getElementById("termOut"), tin=document.getElementById("termInput");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastFocus=null, booted=false, hist=[], hi=0;
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const print=html=>{tout.insertAdjacentHTML("beforeend",html+"\n");tout.scrollTop=tout.scrollHeight;};
+const SECTIONS={about:"about",background:"about",certs:"about",lab:"top",labs:"top",home:"top",work:"work",reports:"work",contact:"contact"};
+function goSec(id){closeTerm(false); if(id==="top") scrollTo({top:0,behavior:reduce?"auto":"smooth"}); else document.getElementById(id).scrollIntoView({behavior:reduce?"auto":"smooth"});}
+const HOSTALIAS={kali:"kali","kali-linux":"kali",msf2:"msf2",metasploitable:"msf2",metasploitable2:"msf2",ad:"ad","windows-ad":"ad",windows:"ad"};
+const CMD={
+  help:()=>`<span class="h">available commands</span>
+  whoami          who runs this lab
+  ls              list files
+  cat &lt;file&gt;      read a file (try: cat about.txt)
+  ifconfig        lab network
+  nmap            scan the lab target
+  inspect &lt;host&gt;  show a machine on the map (kali, msf2, ad)
+  certs           completed certifications
+  contact         how to reach me
+  goto &lt;sec&gt;      jump to: lab, work, about, contact
   clear / exit`,
-    whoami: () => "kian harrison · aspiring penetration tester · melbourne, au",
-    ls: () => `about.txt  labs/  reports/  certs.txt  contact.txt`,
-    "ls labs": () => `kali-linux/  metasploitable2/  windows-ad/ <span class="m">(planned)</span>`,
-    "ls reports": () => `001-msf2-vsftpd-port21.pdf  002-msf2-remaining-services.draft`,
-    "cat about.txt": () => "Networking background. I start with how traffic moves: what's listening,\nwhat talks to what, and where trust is assumed. Pentesting first,\nred teaming later.",
-    "cat certs.txt": () => CMD.certs(),
-    "cat contact.txt": () => CMD.contact(),
-    ifconfig: () => `vboxnet0: host-only  inet 192.168.56.0/24
+  whoami:()=>"kian harrison · aspiring penetration tester · melbourne, au",
+  ls:()=>`about.txt  labs/  reports/  certs.txt  contact.txt`,
+  "ls labs":()=>`kali-linux/  metasploitable2/  windows-ad/ <span class="m">(planned)</span>`,
+  "ls reports":()=>`001-msf2-vsftpd-port21.pdf  002-msf2-remaining-services.draft`,
+  "cat about.txt":()=>"Networking background. I start with how traffic moves: what's listening,\nwhat talks to what, and where trust is assumed. Pentesting first,\nred teaming later.",
+  "cat certs.txt":()=>CMD.certs(),
+  "cat contact.txt":()=>CMD.contact(),
+  "cat reports/001-msf2-vsftpd-port21.pdf":()=>{setTimeout(()=>location.href="reports/metasploitable2-port21-ftp-report.pdf",400);return `<span class="m">binary file, opening it in your browser instead…</span>`;},
+  ifconfig:()=>`vboxnet0: host-only  inet 192.168.56.0/24
   kali      192.168.56.101   <span class="m">attacker</span>
   msf2      192.168.56.102   <span class="m">target</span>
   default route: <span class="p">none</span> <span class="m">(isolated, no internet)</span>`,
-    nmap: () => `Starting Nmap ( https://nmap.org )
+  nmap:()=>`Starting Nmap ( https://nmap.org )
 Nmap scan report for 192.168.56.102
 PORT   STATE SERVICE VERSION
 21/tcp open  ftp     vsftpd 2.3.4   <span class="p">← see report 001</span>
 <span class="m">… 22 more open ports, saved for report 002</span>`,
-    certs: () => `[done] 2026  Pre Security · TryHackMe
-[done] 2026  Introduction to Cyber Security · Cisco
-[done] 2020  Cert IV Leadership &amp; Management · William Angliss TAFE
-[done] 2018  Cert IV Information Technology · Chisholm TAFE
-[done] 2018  Cert II Computer Assembly &amp; Repair · Chisholm TAFE
-[ .. ]       Cyber Security 101 (SEC1) · TryHackMe`,
-    contact: () => `email     <a href="mailto:${EMAIL}">${EMAIL}</a>
+  certs:()=>`<span class="g">[done]</span> 2026  Pre Security · TryHackMe
+<span class="g">[done]</span> 2026  Introduction to Cyber Security · Cisco
+<span class="g">[done]</span> 2020  Cert IV Leadership &amp; Management · William Angliss TAFE
+<span class="g">[done]</span> 2018  Cert IV Information Technology · Chisholm TAFE
+<span class="g">[done]</span> 2018  Cert II Computer Assembly &amp; Repair · Chisholm TAFE
+<span class="p">[ .. ]</span>       Cyber Security 101 (SEC1) · TryHackMe`,
+  contact:()=>`email     <a href="mailto:${EMAIL}">${EMAIL}</a>
 linkedin  <a href="https://www.linkedin.com/in/kianharrison/" target="_blank" rel="noopener">/in/kianharrison</a>
 github    <a href="https://github.com/KianAyeee" target="_blank" rel="noopener">KianAyeee</a>
 thm       <a href="https://tryhackme.com/p/KianAyeee" target="_blank" rel="noopener">KianAyeee</a>`,
-    sudo: () => "kian is not in the sudoers file. This incident will be reported. (In a client-style PDF, naturally.)",
-    clear: () => { out.innerHTML = ""; return null; },
-    exit: () => { close(); return null; }
-  };
-  CMD["sudo su"] = CMD.sudo;
-  const run = raw => {
-    const cmd = raw.trim().replace(/\s+/g, " ");
-    print(`<span class="p">kian@lab:~$</span> <span class="c">${esc(cmd)}</span>`);
-    if (!cmd) return;
-    hist.push(cmd); hi = hist.length;
-    const lc = cmd.toLowerCase();
-    let r;
-    if (CMD[lc]) r = CMD[lc]();
-    else if (lc.startsWith("nmap")) r = CMD.nmap();
-    else if (lc.startsWith("sudo")) r = CMD.sudo();
-    else if (lc.startsWith("goto ") || lc.startsWith("cd ")) {
-      const t = lc.split(" ")[1].replace(/\/$/, ""), map = {about:"about",labs:"labs",lab:"labs",reports:"reports",certs:"certs",contact:"contact"};
-      if (map[t]) { go(map[t]); return; } r = `no such section: ${esc(t)}`;
-    }
-    else if (lc.startsWith("cat ")) r = `cat: ${esc(cmd.slice(4))}: No such file or directory`;
-    else r = `${esc(cmd.split(" ")[0])}: command not found. Try <span class="c">help</span>`;
-    if (r) print(r);
-  };
-  const open = () => {
-    lastFocus = document.activeElement;
-    term.classList.add("open"); back.classList.add("open");
-    if (!booted) { print(`<span class="m">Last login: from 192.168.56.1 · this shell only knows about this site</span>\nType <span class="c">help</span> to see commands.`); booted = true; }
-    input.focus();
-  };
-  function close(){ term.classList.remove("open"); back.classList.remove("open"); if (lastFocus) lastFocus.focus(); }
-  $("termForm").addEventListener("submit", e => { e.preventDefault(); const v = input.value; input.value = ""; run(v); });
-  input.addEventListener("keydown", e => {
-    if (e.key === "ArrowUp" && hi > 0) { input.value = hist[--hi]; e.preventDefault(); }
-    else if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ""; e.preventDefault(); }
-    else if (e.key === "Tab") { e.preventDefault(); const m = Object.keys(CMD).filter(k => k.startsWith(input.value.toLowerCase())); if (m.length === 1) input.value = m[0]; }
-  });
-  $("termOpen").addEventListener("click", open);
-  $("termClose").addEventListener("click", close);
-  back.addEventListener("click", close);
-  document.addEventListener("keydown", e => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-    if ((e.key === "`" || e.key === "~") && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); term.classList.contains("open") ? close() : open(); }
-    else if (e.key === "Escape" && term.classList.contains("open")) close();
-    else if (e.key === "Tab" && term.classList.contains("open") && document.activeElement !== input) { e.preventDefault(); input.focus(); }
-  });
-})();
-</script>
-
-<!-- ===== React: interactive lab topology ===== -->
-<script type="module">
-import React, { useState, useEffect } from "https://esm.sh/react@18.3.1";
-import { createRoot } from "https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1";
-import htm from "https://esm.sh/htm@3.1.1";
-const html = htm.bind(React.createElement);
-
-const NODES = [
-  { id:"kali", name:"Kali Linux", role:"Attacker", ip:"192.168.56.101", status:"live", glyph:"$ nmap -sV",
-    text:"Where every engagement starts. Recon, scanning and exploitation all run from here.",
-    items:["Nmap 7.99","searchsploit","Netcat","Metasploit 6.5"] },
-  { id:"msf2", name:"Metasploitable 2", role:"Linux target", ip:"192.168.56.102", status:"live", glyph:":21 vsftpd",
-    text:"An intentionally vulnerable Linux VM. The first engagement took the vsftpd 2.3.4 backdoor on 21/tcp to an unauthenticated root shell.",
-    items:["21/tcp vsftpd 2.3.4 · CVE-2011-2523","22 further open ports catalogued","Report 001 complete · Report 002 next"] },
-  { id:"win", name:"Windows / AD target", role:"Next to build", ip:"not yet assigned", status:"planned", glyph:"",
-    text:"Next on the build list: a Windows and Active Directory target, so the lab covers the environments most organisations actually run.",
-    items:["Status: planned"] }
-];
-
-const useNarrow = () => {
-  const q = "(max-width: 560px)";
-  const [n, setN] = useState(() => matchMedia(q).matches);
-  useEffect(() => { const m = matchMedia(q); const f = e => setN(e.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
-  return n;
+  sudo:()=>"kian is not in the sudoers file. This incident will be reported. (In a client-style PDF, naturally.)",
+  clear:()=>{tout.innerHTML="";return null;},
+  exit:()=>{closeTerm();return null;}
 };
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* colours come from the CSS tokens in :root, so the palette lives in one place */
-const css = getComputedStyle(document.documentElement);
-const T = k => css.getPropertyValue("--" + k).trim();
-const C = { bg:T("bg"), surface:T("surface"), line2:T("line-2"), text:T("text"), text2:T("text-2"), mute:T("mute"), accent:T("accent"), crit:T("crit"),
-  wire:T("wire"), wireOff:T("wire-off"), stroke:T("node-stroke"), screen:T("screen"), screenAtk:T("screen-atk") };
-const MONO = "IBM Plex Mono, monospace", SANS = "IBM Plex Sans, sans-serif";
-
-function Device({ n, x, y, w, h, selected, onSelect }) {
-  const planned = n.status === "planned", atk = n.id === "kali";
-  const stroke = planned ? C.wireOff : atk ? C.accent : C.stroke;
-  const key = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(n.id); } };
-  return html`<g class=${"node" + (selected ? " sel" : "")} tabIndex="0" role="button"
-      aria-pressed=${selected} aria-label=${`${n.name}, ${n.role}${planned ? "" : ", " + n.ip}`}
-      onClick=${() => onSelect(n.id)} onMouseEnter=${() => onSelect(n.id)} onFocus=${() => onSelect(n.id)} onKeyDown=${key}>
-    <rect class="ring" x=${x - w/2 - 5} y=${y - h/2 - 5} width=${w + 10} height=${h + 10} rx="11" fill="none" stroke="none"/>
-    <rect class="box" x=${x - w/2} y=${y - h/2} width=${w} height=${h} rx="8" fill=${planned ? "transparent" : C.surface} stroke=${stroke} stroke-width="1.5" stroke-dasharray=${planned ? "5 5" : "none"}/>
-    <rect x=${x - w/2 + 10} y=${y - h/2 + 10} width=${w - 20} height="26" rx="3" fill=${planned ? "none" : atk ? C.screenAtk : C.screen} stroke=${planned ? C.line2 : "none"} stroke-dasharray="3 4"/>
-    ${!planned && html`<text x=${x - w/2 + 18} y=${y - h/2 + 28} fill=${atk ? C.accent : C.text2} font-size="13" font-family=${MONO}>${n.glyph}</text>`}
-    <text x=${x} y=${y + h/2 - 30} text-anchor="middle" fill=${planned ? C.mute : C.text} font-size="16" font-weight="500" font-family=${SANS}>${n.name}</text>
-    <text x=${x} y=${y + h/2 - 12} text-anchor="middle" fill=${planned ? C.mute : atk ? C.accent : C.text2} font-size="13" font-family=${MONO}>${planned ? n.role : n.ip.replace("192.168", "…")}</text>
-  </g>`;
-}
-
-function Topology() {
-  const [sel, setSel] = useState("kali");
-  const narrow = useNarrow();
-  const node = NODES.find(n => n.id === sel);
-  const W = narrow ? 340 : 580, H = narrow ? 520 : 320;
-  const dw = narrow ? 190 : 164, dh = 100;
-  let pos, bus, inet;
-  if (!narrow) {
-    const busY = 118, devY = 245, xs = [96, 290, 484];
-    pos = xs.map(x => [x, devY]);
-    bus = html`<g>
-      <line x1=${xs[0]} y1=${busY} x2=${xs[2]} y2=${busY} stroke=${C.wire} stroke-width="2"/>
-      <text x=${(xs[0]+xs[1])/2} y=${busY - 12} text-anchor="middle" fill=${C.mute} font-size="13" font-family=${MONO}>vboxnet0 · 192.168.56.0/24</text>
-      ${xs.map((x,i) => html`<g key=${i}><line x1=${x} y1=${busY} x2=${x} y2=${devY - dh/2} stroke=${NODES[i].status === "planned" ? C.wireOff : C.wire} stroke-width="1.5" stroke-dasharray=${NODES[i].status === "planned" ? "5 5" : "none"}/><circle cx=${x} cy=${busY} r="4" fill=${C.bg} stroke=${C.stroke} stroke-width="1.5"/></g>`)}
-    </g>`;
-    inet = html`<g aria-hidden="true">
-      <rect x=${xs[2] - 62} y="18" width="124" height="34" rx="17" fill="none" stroke=${C.wireOff} stroke-dasharray="4 4"/>
-      <text x=${xs[2]} y="40" text-anchor="middle" fill=${C.mute} font-size="13" font-family=${MONO}>internet</text>
-      <line x1=${xs[2]} y1="52" x2=${xs[2]} y2=${busY} stroke=${C.wireOff} stroke-dasharray="3 5"/>
-      <g transform=${`translate(${xs[2]},${(52 + busY)/2})`}><circle r="10" fill=${C.bg} stroke=${C.crit} stroke-width="1.5"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke=${C.crit} stroke-width="1.6"/></g>
-      <text x=${xs[2] - 18} y=${(52 + busY)/2 + 4} text-anchor="end" fill=${C.crit} font-size="12" font-family=${MONO}>no route</text>
-    </g>`;
-    var pkt = `M${xs[0]} ${devY - dh/2} V${busY} H${xs[1]} V${devY - dh/2}`;
-  } else {
-    const busX = 26, ys = [110, 270, 430], cx = busX + 40 + dw/2;
-    pos = ys.map(y => [cx, y]);
-    bus = html`<g>
-      <line x1=${busX} y1=${ys[0]} x2=${busX} y2=${ys[2]} stroke=${C.wire} stroke-width="2"/>
-      ${ys.map((y,i) => html`<g key=${i}><line x1=${busX} y1=${y} x2=${cx - dw/2} y2=${y} stroke=${NODES[i].status === "planned" ? C.wireOff : C.wire} stroke-width="1.5" stroke-dasharray=${NODES[i].status === "planned" ? "5 5" : "none"}/><circle cx=${busX} cy=${y} r="4" fill=${C.bg} stroke=${C.stroke} stroke-width="1.5"/></g>`)}
-    </g>`;
-    inet = html`<g aria-hidden="true"><text x="12" y="28" fill=${C.mute} font-size="13" font-family=${MONO}>vboxnet0 · 192.168.56.0/24</text><text x="12" y="48" fill=${C.crit} font-size="12" font-family=${MONO}>✕ no route to internet</text></g>`;
-    var pkt = `M${cx - dw/2} ${ys[0]} H${busX} V${ys[1]} H${cx - dw/2}`;
+CMD["sudo su"]=CMD.sudo;
+function runCmd(raw){
+  const cmd=raw.trim().replace(/\s+/g," ");
+  print(`<span class="p">kian@lab:~$</span> <span class="c">${esc(cmd)}</span>`);
+  if(!cmd) return;
+  hist.push(cmd); hi=hist.length;
+  const lc=cmd.toLowerCase(); let r;
+  if(CMD[lc]) r=CMD[lc]();
+  else if(lc.startsWith("nmap")) r=CMD.nmap();
+  else if(lc.startsWith("sudo")) r=CMD.sudo();
+  else if(lc.startsWith("goto ")||lc.startsWith("cd ")){
+    const t=lc.split(" ")[1].replace(/\/$/,"");
+    if(SECTIONS[t]){goSec(SECTIONS[t]);return;} r=`no such section: ${esc(t)}. Try <span class="c">goto lab</span>, work, about or contact`;
   }
-  return html`<div class="topo-body">
-    <div class="topo-svg">
-      <svg viewBox=${`0 0 ${W} ${H}`} role="group" aria-label="Home lab network topology. Use Tab to move between hosts.">
-        ${inet}${bus}
-        ${!reduce && html`<circle r="4.5" fill=${C.accent}><animateMotion dur="3.6s" repeatCount="3" fill="freeze" path=${pkt} keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>`}
-        ${NODES.map((n, i) => html`<${Device} key=${n.id} n=${n} x=${pos[i][0]} y=${pos[i][1]} w=${dw} h=${dh} selected=${sel === n.id} onSelect=${setSel}/>`)}
-      </svg>
-    </div>
-    <div class="topo-detail" aria-live="polite">
-      <p class="k">${node.status === "planned" ? "○ planned" : "● live"} · ${node.role.toLowerCase()}</p>
-      <h3>${node.name}</h3>
-      <p class="ipl">${node.ip}</p>
-      <p>${node.text}</p>
-      <ul>${node.items.map(i => html`<li key=${i}>${i}</li>`)}</ul>
-      <p class="topo-hint">hover, tap or tab through the hosts</p>
-    </div>
-  </div>`;
+  else if(lc.startsWith("inspect ")||lc.startsWith("ssh ")){
+    const h=HOSTALIAS[lc.split(" ")[1]];
+    if(h){pick(h);goSec("top");return;} r=`unknown host: ${esc(cmd.split(" ")[1])}. Hosts: kali, msf2, ad`;
+  }
+  else if(lc.startsWith("cat ")) r=`cat: ${esc(cmd.slice(4))}: No such file or directory`;
+  else r=`${esc(cmd.split(" ")[0])}: command not found. Try <span class="c">help</span>`;
+  if(r) print(r);
 }
-
-createRoot(document.getElementById("topology")).render(html`<${Topology}/>`);
+function openTerm(){
+  lastFocus=document.activeElement;
+  term.classList.add("open"); back.classList.add("open");
+  if(!booted){print(`<span class="m">Last login: from 192.168.56.1 · this shell only knows about this site</span>\nType <span class="c">help</span> to see commands.`);booted=true;}
+  tin.focus();
+}
+function closeTerm(restore=true){term.classList.remove("open");back.classList.remove("open");if(restore&&lastFocus)lastFocus.focus();}
+document.getElementById("termForm").addEventListener("submit",e=>{e.preventDefault();const v=tin.value;tin.value="";runCmd(v);});
+tin.addEventListener("keydown",e=>{
+  if(e.key==="ArrowUp"&&hi>0){tin.value=hist[--hi];e.preventDefault();}
+  else if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||"";e.preventDefault();}
+  else if(e.key==="Tab"){e.preventDefault();const words=[...Object.keys(CMD),"goto ","inspect "];const m=words.filter(k=>k.startsWith(tin.value.toLowerCase()));if(m.length===1)tin.value=m[0];}
+});
+document.getElementById("termOpen").addEventListener("click",openTerm);
+document.getElementById("termClose").addEventListener("click",()=>closeTerm());
+back.addEventListener("click",()=>closeTerm());
+document.addEventListener("keydown",e=>{
+  if(pal.open) return;
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
+  if((e.key==="`"||e.key==="~")&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();term.classList.contains("open")?closeTerm():openTerm();}
+  else if(e.key==="Escape"&&term.classList.contains("open")) closeTerm();
+  else if(e.key==="Tab"&&term.classList.contains("open")&&document.activeElement!==tin){e.preventDefault();tin.focus();}
+});
 </script>
+<!-- Vercel Web Analytics (enable it in the project's Analytics tab first) -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
