@@ -1,7 +1,7 @@
 {
   "redirects": [
     {
-      "source": "/reports/Metasploitable 2 - Penetration Test Report \\(Port 21 FTP\\).pdf",
+      "source": "/reports/Metasploitable(\\s|%20)(.*)",
       "destination": "/reports/metasploitable2-port21-ftp-report.pdf",
       "permanent": true
     }
